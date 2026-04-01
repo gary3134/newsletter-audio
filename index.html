@@ -3,102 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔬 Briefing Scientifique — Audio</title>
+<title>Briefing Scientifique — Semaine du 28 mars 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e2e8f0;line-height:1.7}
-.play-banner{display:flex;align-items:center;gap:14px;padding:16px 20px;margin:16px 20px 0;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(59,130,246,0.12));border:1px solid rgba(124,58,237,0.25);cursor:pointer;transition:background 0.2s}
-.play-banner:hover{background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(59,130,246,0.2))}
-.play-banner-icon{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(124,58,237,0.35)}
-.play-banner-icon svg{width:18px;height:18px;fill:white}
-.play-banner-text{flex:1}
-.play-banner-title{font-size:14px;font-weight:700;color:#a78bfa}
-.play-banner-sub{font-size:12px;color:#64748b}
-.bottom-player{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(10,10,18,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(124,58,237,0.2);transform:translateY(100%);transition:transform 0.3s ease;padding-bottom:env(safe-area-inset-bottom,0)}
-.bottom-player.visible{transform:translateY(0)}
-.bp-progress{height:3px;background:rgba(255,255,255,0.06);cursor:pointer;position:relative}
-.bp-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#3b82f6);transition:width 0.2s linear}
-.bp-row{display:flex;align-items:center;gap:10px;padding:10px 16px}
-.bp-play{width:40px;height:40px;border-radius:50%;flex-shrink:0;border:none;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#3b82f6);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(124,58,237,0.3);transition:transform 0.12s}
-.bp-play:active{transform:scale(0.9)}
-.bp-play svg{width:16px;height:16px;fill:white}
-.bp-info{flex:1;min-width:0}
-.bp-title{font-size:12px;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bp-time{font-size:11px;color:#64748b;font-variant-numeric:tabular-nums}
-.bp-sm{width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,0.06);color:#94a3b8;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;transition:all 0.15s}
-.bp-sm:hover{background:rgba(124,58,237,0.15);color:#a78bfa}
-.bp-speed{padding:4px 10px;border-radius:14px;border:none;cursor:pointer;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);color:#a78bfa;font-size:11px;font-weight:700;font-family:'Inter',sans-serif;flex-shrink:0}
-.bp-chapters{display:flex;gap:6px;padding:6px 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.bp-chapters::-webkit-scrollbar{display:none}
-.bp-chip{padding:4px 10px;border-radius:14px;white-space:nowrap;flex-shrink:0;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);font-size:11px;color:#64748b;cursor:pointer;transition:all 0.2s}
-.bp-chip.active{background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.3);color:#a78bfa}
-.container{max-width:680px;margin:0 auto;padding:0 20px 140px}
-.header{text-align:center;padding:32px 0 24px;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:28px}
-.header-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#7c3aed;margin-bottom:10px}
-.header h1{font-size:26px;font-weight:900;line-height:1.3;background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.header-meta{display:flex;justify-content:center;gap:12px;margin-top:14px;font-size:12px;color:#64748b}
-.header-meta span{padding:4px 10px;border-radius:16px;background:rgba(255,255,255,0.04)}
-.section{padding:18px 0;transition:all 0.35s ease;border-left:3px solid transparent;border-radius:0}
-.section.highlight{border-left-color:#7c3aed;padding-left:16px;background:rgba(124,58,237,0.03);border-radius:0 10px 10px 0}
-.theme-badge{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;padding:6px 14px;border-radius:8px;display:inline-block}
-.t-douleur{color:#f87171;background:rgba(248,113,113,0.1)}
-.t-reath{color:#fbbf24;background:rgba(251,191,36,0.1)}
-.t-neuro{color:#60a5fa;background:rgba(96,165,250,0.1)}
-.t-psycho{color:#34d399;background:rgba(52,211,153,0.1)}
-.study{margin-bottom:24px}
-.study h3{font-size:17px;font-weight:700;color:#e2e8f0;line-height:1.4;margin-bottom:6px}
-.study-meta{font-size:11px;color:#64748b;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
-.study-meta span{padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06)}
-.study p{font-size:14px;color:#94a3b8;margin-bottom:10px}
-.terrain{padding:12px 16px;border-radius:10px;background:rgba(124,58,237,0.06);border-left:3px solid #7c3aed;font-size:13px;color:#cbd5e1;line-height:1.6}
-.terrain strong{color:#a78bfa}
-.stat-box{text-align:center;padding:28px;margin:24px 0;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(59,130,246,0.1));border:1px solid rgba(124,58,237,0.2)}
-.stat-number{font-size:56px;font-weight:900;background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat-label{font-size:14px;color:#94a3b8;margin-top:6px}
-.kp{padding:20px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);margin:28px 0}
-.kp h2{font-size:18px;font-weight:800;color:#e2e8f0;margin-bottom:12px}
-.kp li{font-size:13px;color:#94a3b8;margin-bottom:8px;list-style:none;padding-left:6px}
-.kp li::before{content:'→ ';color:#7c3aed;font-weight:700}
-.footer{text-align:center;padding:28px 0;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:#475569}
+body{background:#0a0a0f;color:#e2e8f0;font-family:'Inter',sans-serif;line-height:1.7;padding-bottom:120px}
+.container{max-width:720px;margin:0 auto;padding:24px 20px}
+header{text-align:center;padding:48px 0 32px}
+header h1{font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+header .date{color:#94a3b8;font-size:.9rem}
+.play-btn-top{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;border:none;border-radius:50px;padding:14px 32px;font-size:1rem;font-weight:700;cursor:pointer;margin:24px auto;font-family:'Inter',sans-serif;transition:transform .2s,box-shadow .2s}
+.play-btn-top:hover{transform:scale(1.03);box-shadow:0 8px 30px rgba(124,58,237,.4)}
+.stat-card{background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(59,130,246,.15));border:1px solid rgba(124,58,237,.3);border-radius:16px;padding:28px;text-align:center;margin:32px 0}
+.stat-card .number{font-size:3rem;font-weight:800;background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card .label{color:#94a3b8;font-size:.9rem;margin-top:4px}
+section{margin:40px 0}
+section.study{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;margin:24px 0;scroll-margin-top:20px}
+section.study h3{font-size:1.1rem;font-weight:700;color:#a78bfa;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+section.study h3 .num{background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+h2{font-size:1.3rem;font-weight:700;color:#60a5fa;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(96,165,250,.2)}
+p{margin-bottom:12px;color:#cbd5e1;font-size:.95rem}
+.highlight{color:#a78bfa;font-weight:600}
+.tag{display:inline-block;background:rgba(124,58,237,.15);color:#a78bfa;padding:2px 10px;border-radius:20px;font-size:.75rem;font-weight:600;margin-right:4px}
+.tag.blue{background:rgba(59,130,246,.15);color:#60a5fa}
+.tag.green{background:rgba(34,197,94,.15);color:#4ade80}
+.tag.yellow{background:rgba(234,179,8,.15);color:#facc15}
+.confidence{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.key-takeaway{background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(59,130,246,.1));border-left:3px solid #7c3aed;padding:16px 20px;border-radius:0 12px 12px 0;margin:16px 0}
+.key-takeaway strong{color:#a78bfa}
+.compass{background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(59,130,246,.12));border:1px solid rgba(124,58,237,.25);border-radius:16px;padding:24px;margin:24px 0}
+.compass h3{color:#60a5fa;font-size:1rem;font-weight:700;margin-bottom:8px}
+.compass p{font-size:.9rem}
+.chapters{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none;-ms-overflow-style:none}
+.chapters::-webkit-scrollbar{display:none}
+.chapter-btn{flex-shrink:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#94a3b8;border-radius:20px;padding:6px 14px;font-size:.75rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.chapter-btn:hover,.chapter-btn.active{background:rgba(124,58,237,.2);color:#a78bfa;border-color:rgba(124,58,237,.4)}
+.player{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,15,.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);padding:12px 20px;z-index:1000}
+.player-inner{max-width:720px;margin:0 auto}
+.player-controls{display:flex;align-items:center;gap:12px}
+.player-controls button{background:none;border:none;color:#e2e8f0;cursor:pointer;font-size:1.2rem;padding:4px;font-family:'Inter',sans-serif}
+.player-controls .play-pause{background:linear-gradient(135deg,#7c3aed,#3b82f6);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.progress-bar{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:2px;cursor:pointer;position:relative}
+.progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#3b82f6);border-radius:2px;width:0;transition:width .1s linear}
+.time{font-size:.75rem;color:#94a3b8;min-width:40px;text-align:center}
+.speed-btn{font-size:.7rem!important;padding:4px 8px!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:12px!important;min-width:40px;text-align:center}
+.player .chapters{margin-top:8px}
+.section-highlight{border-color:rgba(124,58,237,.5)!important;box-shadow:0 0 20px rgba(124,58,237,.1)}
 </style>
 </head>
 <body>
-<div class="play-banner" onclick="toggleAudio()">
-  <div class="play-banner-icon" id="bannerIcon"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
-  <div class="play-banner-text">
-    <div class="play-banner-title" id="bannerTitle">🎧 Écouter le briefing</div>
-    <div class="play-banner-sub">~6 min · Voix Rémy · Tap pour lancer</div>
-  </div>
-</div>
 <div class="container">
-  <div class="header"><div class="header-label">Veille hebdomadaire</div><h1>Briefing Scientifique</h1><div class="header-meta"><span>7 Études</span><span>9 Sources</span><span>4 Thèmes</span></div></div>
-  <div class="section" id="s0" data-ch="80%"><div class="stat-box"><div class="stat-number">80%</div><div class="stat-label">des patients fibromyalgiques trouvent le TENS utile à 6 mois</div></div></div>
-  <div class="section" id="s1" data-ch="Nociplastique"><div class="theme-badge t-douleur">🔥 Douleur & Sensibilisation</div><div class="study"><h3>Douleur nociplastique : faits, controverses et perspectives</h3><div class="study-meta"><span>Eur J Pain</span><span>Revue narrative</span><span>Confiance élevée</span></div><p>Häuser et al. : la douleur nociplastique ≠ sensibilisation centrale ≠ douleur inexpliquée. Touche 5-15% de la population.</p><div class="terrain">💡 <strong>Terrain :</strong> Expliquez que le système d'alarme est hypersensible — c'est réel, mesurable, et ça se travaille.</div></div></div>
-  <div class="section" id="s2" data-ch="Neuro-immuno"><div class="study"><h3>Cellules non-neuronales et sensibilisation</h3><div class="study-meta"><span>Front Immunol</span><span>Revue systématique</span><span>Modérée</span></div><p>Cellules gliales + immunitaires entretiennent la sensibilisation via plasticité synaptique.</p><div class="terrain">💡 <strong>Terrain :</strong> Sommeil, stress et inflammation de bas grade → intégrez l'hygiène de vie globale.</div></div></div>
-  <div class="section" id="s3" data-ch="TENS"><div class="theme-badge t-reath">⚡ Réathlétisation</div><div class="study"><h3>TENS : efficacité maintenue à 6 mois</h3><div class="study-meta"><span>JAMA Net Open</span><span>ECR · n=384</span><span>Élevée</span></div><p>80% des patients trouvent le TENS utile. 2h/jour = meilleurs résultats.</p><div class="terrain">💡 <strong>Terrain :</strong> TENS portable, simple, sans effets secondaires. 2h/jour, électrodes sur le dos.</div></div></div>
-  <div class="section" id="s4" data-ch="HSR"><div class="study"><h3>Tendinopathie patellaire : HSR > excentrique</h3><div class="study-meta"><span>Heliyon</span><span>Méta-analyse réseau</span><span>Modérée</span></div><p>HSR supérieur à long terme. L'excentrique classique arrive dernier.</p><div class="terrain">💡 <strong>Terrain :</strong> HSR (4×8RM, tempo 3-0-3) comme base. Isométrique en aigu → HSR.</div></div></div>
-  <div class="section" id="s5" data-ch="PNE+exercice"><div class="theme-badge t-neuro">🧠 Neurosciences</div><div class="study"><h3>PNE + exercice : douleur de 5.89 → 3.03/10</h3><div class="study-meta"><span>Brain Sci</span><span>19 ECR · n=693</span><span>Élevée</span></div><p>PNE + exercice réduit douleur, handicap, kinésiophobie et catastrophisme.</p><div class="terrain">💡 <strong>Terrain :</strong> 10 min PNE en début de séance + exercice progressif. C'est le combo qui change la donne.</div></div></div>
-  <div class="section" id="s6" data-ch="Sommeil"><div class="study"><h3>Sommeil & douleur : le triangle à ne pas ignorer</h3><div class="study-meta"><span>Orvosi Hetilap</span><span>Revue narrative</span><span>Modérée</span></div><p>Relation bidirectionnelle. L'activité physique modérée brise le cercle vicieux.</p><div class="terrain">💡 <strong>Terrain :</strong> « Comment tu dors, de 1 à 10 ? » — à chaque bilan. Si < 6 → adapter avant de charger.</div></div></div>
-  <div class="section" id="s7" data-ch="Auto-efficacité"><div class="theme-badge t-psycho">💚 Psycho-Émotionnel</div><div class="study"><h3>Auto-efficacité : -0.31 pt de kinésiophobie / pt gagné</h3><div class="study-meta"><span>Clin Biomech</span><span>n=66</span><span>Modérée</span></div><p>L'auto-efficacité est le meilleur prédicteur de la kinésiophobie.</p><div class="terrain">💡 <strong>Terrain :</strong> Créez des victoires précoces. L'auto-efficacité est le meilleur antidote contre la peur.</div></div></div>
-  <div class="section" id="s8" data-ch="LCA"><div class="study"><h3>Post-LCA : la peur de re-blessure est multidimensionnelle</h3><div class="study-meta"><span>JOSPT</span><span>45 études · n=611</span><span>Élevée</span></div><p>Menace, spectre d'émotions, coping varié. Pas juste de la « peur ».</p><div class="terrain">💡 <strong>Terrain :</strong> Explorez au-delà de « tu as peur ? ». Adaptez à LEUR vécu, pas à un score.</div></div></div>
-  <div class="section" id="s9" data-ch="Résumé"><div class="kp"><h2>⏱️ En 30 secondes</h2><ul><li>Douleur chronique = phénomène neuro-immunitaire</li><li>Éducation SEULE ≠ suffisant → alliance éducation + exercice</li><li>Vécu post-blessure > simple « peur »</li></ul><h2 style="margin-top:16px">🧭 Boussole</h2><ul><li>🏆 <strong>Plus utile :</strong> PNE + exercice</li><li>💡 <strong>Actionnable :</strong> Évaluer le sommeil (score /10)</li><li>📊 <strong>Robuste</strong> — 3 revues systématiques + 1 ECR</li></ul></div></div>
-  <div class="footer">© 2026 Gary Jourdia · Réathlétisation · Neuro-douleur · Émotionnel</div>
+<header>
+<h1>Briefing Scientifique Hebdo</h1>
+<div class="date">Semaine du 28 mars au 1er avril 2026</div>
+<button class="play-btn-top" onclick="togglePlay()">&#9654; Ecouter le briefing</button>
+</header>
+<div class="stat-card">
+<div class="number">48,2 %</div>
+<div class="label">des athletes retrouvent leur niveau pre-blessure apres revision du LCA</div>
 </div>
-<div class="bottom-player" id="player"><div class="bp-progress" onclick="seek(event)"><div class="bp-progress-fill" id="prog"></div></div><div class="bp-row"><button class="bp-play" id="pBtn" onclick="toggleAudio()"><svg id="ico-play" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg><svg id="ico-pause" viewBox="0 0 24 24" style="display:none"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg></button><div class="bp-info"><div class="bp-title" id="pTitle">Briefing Scientifique</div><div class="bp-time" id="pTime">0:00 / 0:00</div></div><button class="bp-sm" onclick="skip(-15)" title="-15s">-15</button><button class="bp-sm" onclick="skip(15)" title="+15s">+15</button><button class="bp-speed" id="spdBtn" onclick="nextSpeed()">1×</button></div><div class="bp-chapters" id="chips"></div></div>
-<audio id="a" preload="auto"><source src="https://ywkrnbbzwfpdvoxglogz.supabase.co/storage/v1/object/public/newsletter-audio/briefing-2026-03-30.mp3" type="audio/mpeg"></audio>
+<section class="study" id="ch1" data-start="18" data-end="110">
+<h3><span class="num">1</span> Peur de re-blessure post-LCA : bien plus que la kinesiophobia</h3>
+<div class="confidence"><span class="tag green">Robuste</span><span class="tag">JOSPT 2026</span><span class="tag blue">45 etudes, 611 athletes</span></div>
+<p>La synthese qualitative du JOSPT montre que les preoccupations de re-blessure apres LCA sont <span class="highlight">multidimensionnelles</span> : evaluation de la menace, spectre emotionnel large, strategies de coping variables selon les croyances et le contexte.</p>
+<p>En parallele, un RCT de niveau I (Sun et al.) confirme que la <span class="highlight">therapie physique cognitivo-comportementale</span> ameliore la preparation psychologique, la fonction, la self-efficacite et la resilience post-ACLR. La TCC reduit la kinesiophobia de -5,67 points (meta-analyse, 938 patients).</p>
+<div class="key-takeaway"><strong>Terrain :</strong> Evaluer au-dela du TSK. Questions ouvertes sur croyances, contexte social, coping. Integrer des composantes cognitivo-comportementales comme standard de soin.</div>
+</section>
+<section class="study" id="ch2" data-start="110" data-end="175">
+<h3><span class="num">2</span> L'adherence bat le type d'exercice en lombalgie chronique</h3>
+<div class="confidence"><span class="tag yellow">Prometteur</span><span class="tag">Cochrane</span><span class="tag blue">46 essais</span></div>
+<p>L'analyse secondaire Cochrane est claire : adherence ≥ 80 % = <span class="highlight">-14,32 points de douleur</span>. La meta-analyse en reseau place yoga, Pilates, tai chi au-dessus de la reeducation conventionnelle. Sessions courtes (≤30 min) et frequentes (>4x/semaine) = optimal.</p>
+<div class="key-takeaway"><strong>Terrain :</strong> Investir en strategies d'adherence (entretien motivationnel, suivi actif, simplification) autant que dans la prescription. Proposer les approches mind-body en premiere ligne.</div>
+</section>
+<section class="study" id="ch3" data-start="175" data-end="230">
+<h3><span class="num">3</span> Prevention ciblee anatomiquement</h3>
+<div class="confidence"><span class="tag green">Robuste</span><span class="tag">Meta-analyse</span><span class="tag blue">7 459 athletes</span></div>
+<p>Reduction globale de <span class="highlight">30 % des blessures</span> par le renforcement en sports de contact. Mono-composante (Nordic) pour les muscles : IJ -63 %, adducteurs -31 %. Multi-composante pour les articulations : genou -29 %, cheville -32 %.</p>
+<p>Le <span class="highlight">L-protocol excentrique</span> reste le gold standard pour les IJ post-lesion : retour a 28j vs 51j, zero recidive a 12 mois.</p>
+<div class="key-takeaway"><strong>Terrain :</strong> Stratifier par zone anatomique. Pas de programme unique pour tout prevenir.</div>
+</section>
+<section class="study" id="ch4" data-start="230" data-end="280">
+<h3><span class="num">4</span> Imagerie motrice : outil de charge sous-utilise</h3>
+<div class="confidence"><span class="tag yellow">Prometteur</span><span class="tag">Sports Health 2025</span></div>
+<p>La MI reduit la perte de force (4-6 sem), diminue la peur de re-blessure, module la fatigue percue. Duree optimale : <span class="highlight">~15 min</span>, ne pas depasser 30 min. Applicable des J1 post-blessure ET en prevention de surcharge chez l'athlete sain.</p>
+<p>La scoping review sur la GMI rappelle de respecter le protocole complet (discrimination G/D → imagerie → miroir) plutot que des composantes isolees.</p>
+<div class="key-takeaway"><strong>Terrain :</strong> Integrer 10-15 min d'imagerie motrice dans les protocoles de reeducation precoce et de gestion de charge.</div>
+</section>
+<section class="study" id="ch5" data-start="280" data-end="320">
+<h3><span class="num">5</span> Therapie manuelle : facilitateur, pas pilier</h3>
+<div class="confidence"><span class="tag yellow">Prometteur</span><span class="tag">Meta-analyse 2026</span><span class="tag blue">5 RCTs, 260 patients</span></div>
+<p>L'ajout de therapie manuelle a l'exercice <span class="highlight">n'apporte pas de benefice significatif</span> sur la douleur lombaire chronique. Legere amelioration du handicap fonctionnel a court terme seulement.</p>
+<div class="key-takeaway"><strong>Terrain :</strong> L'exercice actif reste le pilier central. La therapie manuelle peut faciliter mais ne remplace pas le mouvement.</div>
+</section>
+<h2 style="margin-top:48px">La boussole de la semaine</h2>
+<div class="compass">
+<h3>Etude la plus utile</h3>
+<p>Reinjury concerns post-LCA (JOSPT 2026) — change concretement la facon d'evaluer et d'accompagner la dimension psychologique du retour au sport.</p>
+</div>
+<div class="compass">
+<h3>Idee la plus actionnable</h3>
+<p>Prioriser l'adherence a l'exercice sur le choix du type d'exercice en lombalgie chronique. Seances courtes et frequentes.</p>
+</div>
+<div class="compass">
+<h3>A ne pas surinterpreter</h3>
+<p>Le yoga comme \"meilleur exercice pour la lombalgie\" — c'est le dosage et l'adherence qui comptent, pas la modalite specifique. Et le SREP n'est pas pret pour la clinique courante.</p>
+</div>
+<h2 style="margin-top:48px">3 messages a retenir</h2>
+<div class="key-takeaway" style="margin-bottom:12px"><strong>1.</strong> La peur de re-blessure post-LCA est un concept trop etroit. Evaluer les croyances, le contexte, les strategies de coping. Donnees de niveau I pour integrer le psychologique comme standard.</div>
+<div class="key-takeaway" style="margin-bottom:12px"><strong>2.</strong> L'adherence est le facteur n°1 en lombalgie chronique. Investir dans l'accompagnement autant que dans la prescription.</div>
+<div class="key-takeaway"><strong>3.</strong> L'imagerie motrice est un outil de gestion de charge sous-utilise, applicable des J1 post-blessure.</div>
+</div>
+<div class="player" id="playerBar" style="display:none">
+<div class="player-inner">
+<div class="player-controls">
+<button onclick="skip(-15)" title="-15s">&#8634;</button>
+<button class="play-pause" id="ppBtn" onclick="togglePlay()">&#9654;</button>
+<button onclick="skip(15)" title="+15s">&#8635;</button>
+<div class="progress-bar" id="progressBar" onclick="seek(event)">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<span class="time" id="currentTime">0:00</span>
+<span class="time">/</span>
+<span class="time" id="totalTime">0:00</span>
+<button class="speed-btn" id="speedBtn" onclick="cycleSpeed()">1x</button>
+</div>
+<div class="chapters">
+<button class="chapter-btn" onclick="jumpTo(18)">1. Peur re-blessure</button>
+<button class="chapter-btn" onclick="jumpTo(110)">2. Adherence</button>
+<button class="chapter-btn" onclick="jumpTo(175)">3. Prevention</button>
+<button class="chapter-btn" onclick="jumpTo(230)">4. Imagerie motrice</button>
+<button class="chapter-btn" onclick="jumpTo(280)">5. Therapie manuelle</button>
+<button class="chapter-btn" onclick="jumpTo(320)">Boussole</button>
+</div>
+</div>
+</div>
+<audio id="audio" preload="metadata" src="https://ywkrnbbzwfpdvoxglogz.supabase.co/storage/v1/object/public/newsletter-audio/briefing-semaine-2026-03-28.mp3"></audio>
 <script>
-const a=document.getElementById('a'),prog=document.getElementById('prog'),pTime=document.getElementById('pTime'),pTitle=document.getElementById('pTitle'),player=document.getElementById('player'),iPlay=document.getElementById('ico-play'),iPause=document.getElementById('ico-pause'),bannerTitle=document.getElementById('bannerTitle'),chips=document.getElementById('chips');
-const spd=[0.75,1,1.25,1.5,2];let si=1;
-const ch=[{id:'s0',t:0,l:'80%'},{id:'s1',t:18,l:'Nociplastique'},{id:'s2',t:58,l:'Neuro-immuno'},{id:'s3',t:88,l:'TENS'},{id:'s4',t:128,l:'HSR'},{id:'s5',t:165,l:'PNE+exercice'},{id:'s6',t:208,l:'Sommeil'},{id:'s7',t:240,l:'Auto-efficacité'},{id:'s8',t:268,l:'LCA'},{id:'s9',t:300,l:'Résumé'}];
-ch.forEach((c,i)=>{const d=document.createElement('div');d.className='bp-chip';d.id='chip'+i;d.textContent=c.l;d.onclick=()=>{a.currentTime=c.t;if(a.paused)toggleAudio()};chips.appendChild(d)});
-function toggleAudio(){if(a.paused){a.play();iPlay.style.display='none';iPause.style.display='block';player.classList.add('visible');bannerTitle.textContent='⏸ En lecture…';document.querySelector('.play-banner-icon').innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18" fill="white"/><rect x="15" y="3" width="4" height="18" fill="white"/></svg>'}else{a.pause();iPlay.style.display='block';iPause.style.display='none';bannerTitle.textContent='▶ Reprendre';document.querySelector('.play-banner-icon').innerHTML='<svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21" fill="white"/></svg>'}}
-function fmt(s){const m=Math.floor(s/60);return m+':'+('0'+Math.floor(s%60)).slice(-2)}
-a.addEventListener('timeupdate',()=>{const p=(a.currentTime/a.duration)*100;prog.style.width=p+'%';pTime.textContent=fmt(a.currentTime)+' / '+fmt(a.duration||0);let ac=0;for(let i=ch.length-1;i>=0;i--){if(a.currentTime>=ch[i].t){ac=i;break}}pTitle.textContent=ch[ac].l;document.querySelectorAll('.bp-chip').forEach((c,i)=>c.classList.toggle('active',i===ac));document.querySelectorAll('.section').forEach(s=>s.classList.remove('highlight'));const el=document.getElementById(ch[ac].id);if(el){el.classList.add('highlight');const r=el.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-160){el.scrollIntoView({behavior:'smooth',block:'center'})}}});
-a.addEventListener('ended',()=>{iPlay.style.display='block';iPause.style.display='none';bannerTitle.textContent='🔄 Réécouter';document.querySelector('.play-banner-icon').innerHTML='<svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21" fill="white"/></svg>'});
-function seek(e){const r=e.currentTarget.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}
-function skip(s){a.currentTime=Math.max(0,Math.min(a.duration,a.currentTime+s))}
-function nextSpeed(){si=(si+1)%spd.length;a.playbackRate=spd[si];document.getElementById('spdBtn').textContent=spd[si]+'×'}
+const audio=document.getElementById('audio'),ppBtn=document.getElementById('ppBtn'),bar=document.getElementById('playerBar'),fill=document.getElementById('progressFill'),curT=document.getElementById('currentTime'),totT=document.getElementById('totalTime'),speedBtn=document.getElementById('speedBtn');
+const speeds=[0.75,1,1.25,1.5,1.75,2];let si=1;
+function togglePlay(){if(audio.paused){audio.play();ppBtn.innerHTML='&#9646;&#9646;';bar.style.display='block';document.querySelector('.play-btn-top').innerHTML='&#9646;&#9646; En cours...'}else{audio.pause();ppBtn.innerHTML='&#9654;';document.querySelector('.play-btn-top').innerHTML='&#9654; Ecouter le briefing'}}
+function skip(s){audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+s))}
+function seek(e){const r=e.currentTarget.getBoundingClientRect();audio.currentTime=(e.clientX-r.left)/r.width*audio.duration}
+function jumpTo(t){audio.currentTime=t;if(audio.paused)togglePlay()}
+function cycleSpeed(){si=(si+1)%speeds.length;audio.playbackRate=speeds[si];speedBtn.textContent=speeds[si]+'x'}
+function fmt(s){const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec}
+audio.addEventListener('timeupdate',()=>{if(audio.duration){fill.style.width=(audio.currentTime/audio.duration*100)+'%';curT.textContent=fmt(audio.currentTime)}
+document.querySelectorAll('.study').forEach(el=>{const s=+el.dataset.start,e=+el.dataset.end;el.classList.toggle('section-highlight',audio.currentTime>=s&&audio.currentTime<e)})
+document.querySelectorAll('.chapter-btn').forEach((btn,i)=>{const times=[18,110,175,230,280,320];const ends=[110,175,230,280,320,999];btn.classList.toggle('active',audio.currentTime>=times[i]&&audio.currentTime<ends[i])})});
+audio.addEventListener('loadedmetadata',()=>{totT.textContent=fmt(audio.duration)});
+audio.addEventListener('ended',()=>{ppBtn.innerHTML='&#9654;';document.querySelector('.play-btn-top').innerHTML='&#9654; Reecouter'});
 </script>
 </body>
 </html>
